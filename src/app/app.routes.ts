@@ -20,12 +20,12 @@ export const routes: Routes = [
       import('./pages/receptes/detall-recepta-page.component')
         .then((m) => m.DetallReceptaPageComponent)
   },
-  {
-    path: 'favorits',
-    loadComponent: () =>
-      import('./pages/favorits-page.component')
-        .then((m) => m.FavoritsPageComponent)
-  },
+{
+  path: 'favorits',
+  loadChildren: () =>
+    import('./pages/favorits.routes')
+      .then((m) => m.FAVORITS_ROUTES)
+},
   {
     path: 'login',
     loadComponent: () =>
