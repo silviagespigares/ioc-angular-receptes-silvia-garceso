@@ -1,0 +1,28 @@
+
+.estat-api {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #eadbd0;
+  border-radius: 14px;
+  background-color: #fffdf9;
+}
+
+.estat-api button {
+  margin: 0.35rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid #a98772;
+  border-radius: 9px;
+  background-color: #a98772;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.estat-api button:hover {
+  background-color: #896b59;
+}
+
+.estat-api button:focus-visible {
+  outline: 3px solid #d7bca7;
+  outline-offset: 3px;
+}

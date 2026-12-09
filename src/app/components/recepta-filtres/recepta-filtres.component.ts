@@ -18,6 +18,11 @@ import {
 import { ReceptesApiService } from '../../services/receptes-api.service';
 import { termeExisteixValidator } from '../../validators/terme-existeix.validator';
 
+interface CercaDesada {
+  terme: string;
+  data: number;
+}
+
 @Component({
   selector: 'app-recepta-filtres',
   imports: [ReactiveFormsModule],
@@ -39,6 +44,7 @@ export class ReceptaFiltresComponent implements OnInit {
   historialCerques: string[] = [];
 
   private readonly clauHistorial = 'historialCercaReceptes';
+  private readonly duradaHistorial = 7 * 24 * 60 * 60 * 1000;
 
   ngOnInit(): void {
     this.formulari = new FormGroup({
@@ -89,37 +95,69 @@ export class ReceptaFiltresComponent implements OnInit {
     try {
       const dades = localStorage.getItem(this.clauHistorial);
 
-      if (dades) {
-        const historial = JSON.parse(dades);
-
-        if (Array.isArray(historial)) {
-          this.historialCerques = historial.filter(
-            (terme): terme is string => typeof terme === 'string'
-          );
-        }
+      if (!dades) {
+        this.historialCerques = [];
+        return;
       }
+
+      const historial: unknown = JSON.parse(dades);
+
+      if (!Array.isArray(historial)) {
+        this.historialCerques = [];
+        return;
+      }
+
+      const ara = Date.now();
+
+      const cerquesValides: CercaDesada[] = historial.filter(
+        (element): element is CercaDesada =>
+          typeof element === 'object' &&
+          element !== null &&
+          'terme' in element &&
+          typeof element.terme === 'string' &&
+          'data' in element &&
+          typeof element.data === 'number' &&
+          element.data <= ara &&
+          ara - element.data <= this.duradaHistorial
+      );
+
+      this.desarHistorial(cerquesValides.slice(0, 5));
     } catch (error) {
       console.error('No s’ha pogut llegir l’historial:', error);
       this.historialCerques = [];
+      localStorage.removeItem(this.clauHistorial);
     }
   }
 
   private desarCerca(terme: string): void {
     try {
-      const historialActualitzat =
-        this.historialCerques[0] === terme
-          ? this.historialCerques
-          : [terme, ...this.historialCerques].slice(0, 5);
+      const ara = Date.now();
 
-      this.historialCerques = historialActualitzat;
+      const historial: CercaDesada[] = this.historialCerques
+        .filter((element) => element.toLocaleLowerCase() !== terme.toLocaleLowerCase())
+        .map((element) => ({
+          terme: element,
+          data: ara
+        }));
 
-      localStorage.setItem(
-        this.clauHistorial,
-        JSON.stringify(this.historialCerques)
-      );
+      historial.unshift({
+        terme,
+        data: ara
+      });
+
+      this.desarHistorial(historial.slice(0, 5));
     } catch (error) {
       console.error('No s’ha pogut desar l’historial:', error);
     }
+  }
+
+  private desarHistorial(historial: CercaDesada[]): void {
+    this.historialCerques = historial.map((element) => element.terme);
+
+    localStorage.setItem(
+      this.clauHistorial,
+      JSON.stringify(historial)
+    );
   }
 
   recuperarCerca(terme: string): void {

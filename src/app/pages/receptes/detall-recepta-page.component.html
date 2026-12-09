@@ -1,0 +1,49 @@
+
+<a routerLink="/receptes">← Tornar al catàleg</a>
+
+@if (recepta$ | async; as recepta) {
+  <section class="detall">
+    <h2>{{ recepta.nom }}</h2>
+
+    <nav aria-label="Pestanyes del detall" class="pestanyes">
+      <button
+        type="button"
+        (click)="canviarPestanya('detall')"
+        [attr.aria-selected]="(pestanya$ | async) === 'detall'">
+        Detall
+      </button>
+
+      <button
+        type="button"
+        (click)="canviarPestanya('temps')"
+        [attr.aria-selected]="(pestanya$ | async) === 'temps'">
+        Temps
+      </button>
+
+      <button
+        type="button"
+        (click)="canviarPestanya('data')"
+        [attr.aria-selected]="(pestanya$ | async) === 'data'">
+        Data
+      </button>
+    </nav>
+
+    @if (pestanya$ | async; as pestanya) {
+      <section class="contingut-pestanya">
+        @if (pestanya === 'detall') {
+          <h3>Informació de la recepta</h3>
+          <p><strong>Descripció:</strong> {{ recepta.descripcio }}</p>
+          <p><strong>Categoria:</strong> {{ recepta.categoria }}</p>
+        } @else if (pestanya === 'temps') {
+          <h3>Temps de preparació</h3>
+          <p>{{ recepta.tempsPreparacio }} minuts</p>
+        } @else if (pestanya === 'data') {
+          <h3>Data de creació</h3>
+          <p>{{ recepta.dataCreacio }}</p>
+        }
+      </section>
+    }
+  </section>
+} @else {
+  <p role="status">No s'ha trobat la recepta sol·licitada.</p>
+}

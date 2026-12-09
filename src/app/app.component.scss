@@ -7,7 +7,6 @@
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
-
 .enllac-saltar {
   position: absolute;
   top: 0.5rem;
@@ -59,6 +58,47 @@
   color: #796456;
   font-size: 1.05rem;
   line-height: 1.7;
+}
+
+.navegacio {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.navegacio a {
+  padding: 0.7rem 1.1rem;
+  border: 1px solid #d9c5b4;
+  border-radius: 10px;
+  background-color: #fffdf9;
+  color: #665044;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.navegacio a:hover,
+.navegacio a.actiu {
+  background-color: #a98772;
+  color: #ffffff;
+}
+
+.navegacio a:focus-visible {
+  outline: 3px solid #d7bca7;
+  outline-offset: 3px;
+}
+
+.fil-ariadna {
+  margin-bottom: 1.5rem;
+  color: #796456;
+  font-size: 0.95rem;
+}
+
+.fil-ariadna a {
+  color: #665044;
+  font-weight: 600;
 }
 
 .seleccio {
@@ -126,5 +166,14 @@ footer {
 
   .seleccio {
     align-items: flex-start;
+  }
+
+  .navegacio {
+    gap: 0.5rem;
+  }
+
+  .navegacio a {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
   }
 }

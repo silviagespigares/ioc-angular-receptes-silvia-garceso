@@ -65,6 +65,14 @@ export class ReceptesApiService {
     );
   }
 
+  // GET: obtenir una recepta concreta pel seu identificador
+obtenirReceptaPerId(id: number): Observable<Recepta | undefined> {
+  return this.http.get<ReceptaApi>(`${API_BASE_URL}/receptes/${id}`).pipe(
+    map((dadaApi) => adaptarRecepta(dadaApi)),
+    catchError(() => of(undefined))
+  );
+}
+
   // POST: crear una recepta nova
   crearRecepta(novaRecepta: Omit<Recepta, 'id'>): Observable<Recepta> {
     this._carregant.set(true);

@@ -3,72 +3,45 @@
   Salta al contingut principal
 </a>
 
-<main id="contingut-principal" class="contenidor">
+<div class="contenidor">
   <header class="capcalera">
     <h1>{{ appName }}</h1>
     <p>Descobreix receptes casolanes per a tots els gustos.</p>
   </header>
 
-  <section aria-labelledby="estat-api">
-    <h2 id="estat-api">Estat de la connexió amb l'API</h2>
+  <nav class="navegacio" aria-label="Navegació principal">
+    <a
+      routerLink="/receptes"
+      routerLinkActive="actiu"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Catàleg
+    </a>
 
-    @if (receptesApi.carregant()) {
-      <p role="status">Carregant receptes...</p>
-    }
+    <a routerLink="/favorits" routerLinkActive="actiu">
+      Favorits
+    </a>
 
-    @if (receptesApi.error()) {
-      <p role="alert">{{ receptesApi.error() }}</p>
-      <button type="button" (click)="reintentarCarrega()">
-        Tornar a intentar
-      </button>
-    }
+    <a routerLink="/privat" routerLinkActive="actiu">
+      Àrea privada
+    </a>
 
-    <button type="button" (click)="crearReceptaProva()">
-      Crear recepta de prova (POST)
-    </button>
+    <a routerLink="/login" routerLinkActive="actiu">
+      Iniciar sessió
+    </a>
+  </nav>
 
-    @if (missatgeCreacio) {
-      <p role="status">{{ missatgeCreacio }}</p>
-    }
-  </section>
+  <nav class="fil-ariadna" aria-label="Fil d'Ariadna">
+    <a routerLink="/receptes">Inici</a>
+    <span aria-hidden="true"> / </span>
+    <span>Secció actual</span>
+  </nav>
 
-  <app-recepta-filtres
-    [categories]="categories"
-    (filtreAplicat)="aplicarFiltre($event)"
-  />
-
-  @if (receptaSeleccionada; as recepta) {
-    <section class="seleccio" aria-live="polite">
-      <h2>Detall de la recepta</h2>
-
-      <p>
-        Has seleccionat:
-        <strong>{{ recepta.nom }}</strong>
-      </p>
-
-      <p><strong>Descripció:</strong> {{ recepta.descripcio }}</p>
-      <p><strong>Categoria:</strong> {{ recepta.categoria }}</p>
-      <p>
-        <strong>Temps de preparació:</strong>
-        {{ recepta.tempsPreparacio }} minuts
-      </p>
-      <p>
-        <strong>Data de creació:</strong>
-        {{ recepta.dataCreacio | date:'dd/MM/yyyy' }}
-      </p>
-
-      <button type="button" (click)="receptaSeleccionada = null">
-        Tancar
-      </button>
-    </section>
-  }
-
-  <app-recepta-llista
-    [receptes]="receptesFiltrades"
-    (receptaSeleccionada)="seleccionarRecepta($event)"
-  />
+  <main id="contingut-principal">
+    <router-outlet />
+  </main>
 
   <footer>
-    <p>Projecte Angular — EAC3</p>
+    <p>Projecte Angular — EAC4</p>
   </footer>
-</main>
+</div>
