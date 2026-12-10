@@ -74,4 +74,24 @@
   .targeta:hover {
     transform: none;
   }
+
+  :host {
+  display: block;
+  height: 100%;
+}
+
+.targeta {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  padding: 1.35rem;
+  border: 1px solid #eee2d5;
+  border-radius: 17px;
+  background-color: #fffdf9;
+  box-shadow: 0 4px 14px rgb(102 80 68 / 5%);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
 }

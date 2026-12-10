@@ -1,3 +1,4 @@
+
 <section class="llista">
   <h2>Llistat de receptes</h2>
 
@@ -6,14 +7,22 @@
   </p>
 
   @if (receptes.length > 0) {
-    <div class="graella">
-      @for (recepta of receptes; track recepta.id) {
+    <cdk-virtual-scroll-viewport
+      class="contenidor-virtual"
+      itemSize="280"
+      aria-label="Llista virtualitzada de receptes">
+
+      <div
+        class="element-virtual"
+        *cdkVirtualFor="let recepta of receptes; trackBy: trackById">
+
         <app-recepta-targeta
           [recepta]="recepta"
           (seleccionada)="seleccionarRecepta($event)"
         />
-      }
-    </div>
+      </div>
+
+    </cdk-virtual-scroll-viewport>
   } @else {
     <p class="buit" role="status">
       No s'han trobat receptes amb aquests filtres.
